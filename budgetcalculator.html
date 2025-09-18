@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Planner</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .percentages {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #357ab8;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .result-card {
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+    }
+
+    #roomResult { background: #5a67d8; }
+    #accessoriesResult { background: #38a169; }
+    #emergencyResult { background: #dd6b20; }
+    #savingResult { background: #d53f8c; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>💰 Budget Planner</h2>
+
+    <div class="form-group">
+      <label for="amount">Total Amount to Manage (₹)</label>
+      <input type="number" id="amount" placeholder="Enter total amount">
+    </div>
+
+    <p style="text-align:center; margin-bottom:10px; font-weight:500;">Distribute your money (%)</p>
+
+    <div class="percentages">
+      <div class="form-group">
+        <label>Room Rent (%)</label>
+        <input type="number" id="room">
+      </div>
+      <div class="form-group">
+        <label>Accessories (%)</label>
+        <input type="number" id="accessories">
+      </div>
+      <div class="form-group">
+        <label>Emergency (%)</label>
+        <input type="number" id="emergency">
+      </div>
+      <div class="form-group">
+        <label>Saving (%)</label>
+        <input type="number" id="saving">
+      </div>
+    </div>
+
+    <button id="evaluate">Evaluate Budget</button>
+
+    <div class="results">
+      <div class="result-card" id="roomResult">Room Rent: Rs.0.00</div>
+      <div class="result-card" id="accessoriesResult">Accessories: Rs.0.00</div>
+      <div class="result-card" id="emergencyResult">Emergency: Rs.0.00</div>
+      <div class="result-card" id="savingResult">Saving: Rs.0.00</div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#evaluate").click(function(){
+        let amount = parseFloat($("#amount").val());
+        let room = parseFloat($("#room").val());
+        let accessories = parseFloat($("#accessories").val());
+        let emergency = parseFloat($("#emergency").val());
+        let saving = parseFloat($("#saving").val());
+
+        let totalPercentage = room + accessories + emergency + saving;
+
+        if(isNaN(amount) || isNaN(room) || isNaN(accessories) || isNaN(emergency) || isNaN(saving)){
+          alert("⚠️ Please enter valid numbers for all fields!");
+          return;
+        }
+
+        if(totalPercentage !== 100){
+          alert("⚠️ Percentages must add up to exactly 100!");
+          return;
+        }
+
+        let roomValue = (amount * room / 100).toFixed(2);
+        let accessoriesValue = (amount * accessories / 100).toFixed(2);
+        let emergencyValue = (amount * emergency / 100).toFixed(2);
+        let savingValue = (amount * saving / 100).toFixed(2);
+
+        $("#roomResult").text("Room Rent: ₹" + roomValue);
+        $("#accessoriesResult").text("Accessories: ₹" + accessoriesValue);
+        $("#emergencyResult").text("Emergency: ₹" + emergencyValue);
+        $("#savingResult").text("Saving: ₹" + savingValue);
+      });
+    });
+  </script>
+
+</body>
+</html>
